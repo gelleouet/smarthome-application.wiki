@@ -1,7 +1,5 @@
 # Base de données PostgreSQL
 
-Le service PostgreSQL n'est pas contenairisé en raison de la persistance des données. Il est installé en direct sur le serveur
-
 Ajout du repository PostgreSQL pour accéder à chaque version :
 
 `root#> nano /etc/apt/sources.list.d/pgdg.list`     
