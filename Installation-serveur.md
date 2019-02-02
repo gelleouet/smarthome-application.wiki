@@ -40,7 +40,17 @@ Gestion des accès / Sécurité :
 
 Redémarrage complet service pour tenir compte des modifs (en root !) :  
 `root#> service postgresql restart` 
- 
+
+# Message Queue : RabbitMQ
+
+`root#> apt-key adv --keyserver "hkps.pool.sks-keyservers.net" --recv-keys "0x6B73A36E6026DFCA"`   
+`root#> sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list <<EOF     
+deb https://dl.bintray.com/rabbitmq-erlang/debian bionic erlang      
+deb https://dl.bintray.com/rabbitmq/debian bionic main      
+EOF`    
+`root#> apt-get update`   
+`root#> apt-get install rabbitmq-server`    
+
 
 # Environnement Java
 
@@ -59,6 +69,10 @@ Version 9
 
 `root#> wget http://apache.mediamirrors.org/tomcat/tomcat-9/v9.0.14/bin/apache-tomcat-9.0.14.tar.gz -O apache-tomcat-9.0.14.tar.gz`   
 `root#> tar -xzvf apache-tomcat-9.0.14.tar.gz`   
+
+Installation du template Tomcat9-smarthome. Attention ce repo est privé car il contient certains mots de passe
+
+`root#> git clone https://github.com/gelleouet/smarthome-tomcat9.git smarthome-tomcat9`   
 
 ## Grails
 
