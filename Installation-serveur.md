@@ -2,6 +2,7 @@ Mise à jour initiale du système :
 
 `root#> apt-get update`  
 `root#> apt-get upgrade`  
+`root#> apt-get install unzip`  
 
 # Base de données PostgreSQL
 
@@ -32,6 +33,7 @@ Gestion des accès / Sécurité :
 > host    all             postgres       your_ip_public/32     md5  
 > host    smarthome       smarthome      127.0.0.1/32          md5  
 
+`postgres#> psql`  
 `postgres#> ALTER USER postgres WITH PASSWORD 'type-password';`  
 `postgres#> CREATE ROLE smarthome LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION;`  
 `postgres#> ALTER USER smarthome WITH PASSWORD 'type-password';`  
@@ -39,3 +41,43 @@ Gestion des accès / Sécurité :
 Redémarrage complet service pour tenir compte des modifs (en root !) :  
 `root#> service postgresql restart` 
  
+
+# Environnement Java
+
+## JDK
+
+Version 8
+
+`root#> mkdir /opt/java`  
+`root#> cd /opt/java`  
+`root#> wget https://download.oracle.com/otn-pub/java/jdk/8u201-b09/42970487e3af4f5aa5bca3f542482c60/jdk-8u201-linux-x64.tar.gz -O jdk-8u201-linux-x64.tar.gz`  
+`root#> tar -xzvf jdk-8u201-linux-x64.tar.gz`   
+
+## Tomcat
+
+Version 9
+
+`root#> wget http://apache.mediamirrors.org/tomcat/tomcat-9/v9.0.14/bin/apache-tomcat-9.0.14.tar.gz -O apache-tomcat-9.0.14.tar.gz`   
+`root#> tar -xzvf apache-tomcat-9.0.14.tar.gz`   
+
+## Grails
+
+Version 2.4.4
+
+`root#> wget "https://github-production-release-asset-2e65be.s3.amazonaws.com/512295/04900416-9d8c-11e4-8842-b02070da0689?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20190202%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20190202T111707Z&X-Amz-Expires=300&X-Amz-Signature=bfd535d0ba765ab8c009bcc603d94bb264874905e3da879f6367e1dd7e46bc0f&X-Amz-SignedHeaders=host&actor_id=3384037&response-content-disposition=attachment%3B%20filename%3Dgrails-2.4.4.zip&response-content-type=application%2Foctet-stream" -O grails-2.4.4.zip`   
+`root#> unzip grails-2.4.4.zip`  
+
+Il faut patcher le framework Grails car l'agent springloaded par défaut n'est pas compatible avec JDK 8 (ca déclenche une erreur du type : cannot copy a non-root method). Installer une version plus récente (> 1.2.1) dans le dossier grails-2.4.4/lib/org.springframework/springloaded/jars. (remplacer les fichiers et archiver les anciens)  
+Copier la dernière version de la lib depuis le repo Spring (avec source/javadoc) : https://repo.spring.io/libs-release-local/org/springframework/springloaded/
+
+`root#> cd grails-2.4.4/lib/org.springframework/springloaded/jars/`   
+`root#> wget https://repo.spring.io/libs-release-local/org/springframework/springloaded/1.2.8.RELEASE/springloaded-1.2.8.RELEASE.jar -O springloaded-1.2.8.RELEASE.jar`   
+`root#> wget https://repo.spring.io/libs-release-local/org/springframework/springloaded/1.2.8.RELEASE/springloaded-1.2.8.RELEASE-sources.jar -O springloaded-1.2.8.RELEASE-sources.jar`   
+`root#> wget https://repo.spring.io/libs-release-local/org/springframework/springloaded/1.2.8.RELEASE/springloaded-1.2.8.RELEASE-javadoc.jar -O springloaded-1.2.8.RELEASE-javadoc.jar`   
+`root#> mv springloaded-1.2.1.RELEASE.jar springloaded-1.2.1.RELEASE.jar.old`   
+`root#> mv springloaded-1.2.1.RELEASE-javadoc.jar springloaded-1.2.1.RELEASE-javadoc.jar.old`   
+`root#> mv springloaded-1.2.1.RELEASE-sources.jar springloaded-1.2.1.RELEASE-sources.jar.old`   
+`root#> cp springloaded-1.2.8.RELEASE.jar springloaded-1.2.1.RELEASE.jar`   
+`root#> cp springloaded-1.2.8.RELEASE-javadoc.jar springloaded-1.2.1.RELEASE-javadoc.jar`   
+`root#> cp springloaded-1.2.8.RELEASE-sources.jar springloaded-1.2.1.RELEASE-sources.jar`   
+
