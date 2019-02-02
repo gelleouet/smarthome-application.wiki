@@ -1,3 +1,8 @@
+Mise à jour initiale du système :
+
+`root#> apt-get update`  
+`root#> apt-get upgrade`  
+
 # Base de données PostgreSQL
 
 Ajout du repository PostgreSQL pour accéder à chaque version :
