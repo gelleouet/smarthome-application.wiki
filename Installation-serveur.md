@@ -50,6 +50,7 @@ deb https://dl.bintray.com/rabbitmq/debian bionic main
 EOF`    
 `root#> apt-get update`   
 `root#> apt-get install rabbitmq-server`    
+`root#> rabbitmq-plugins enable rabbitmq_management`    
 
 
 # Environnement Java
