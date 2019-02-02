@@ -1,4 +1,4 @@
-Mise à jour initiale du système :
+Mise à jour initiale du système Linux (Debian/Ubuntu):
 
 `root#> apt-get update`  
 `root#> apt-get upgrade`  
@@ -96,7 +96,7 @@ Copier la dernière version de la lib depuis le repo Spring (avec source/javadoc
 `root#> cp springloaded-1.2.8.RELEASE-javadoc.jar springloaded-1.2.1.RELEASE-javadoc.jar`   
 `root#> cp springloaded-1.2.8.RELEASE-sources.jar springloaded-1.2.1.RELEASE-sources.jar`   
 
-## Projet BeMyHomeSmart
+## Webapp
 
 `root#> cd /opt/java`   
 `root#> git clone https://github.com/gelleouet/smarthome-application.git smarthome-application`   
