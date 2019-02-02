@@ -81,3 +81,29 @@ Copier la dernière version de la lib depuis le repo Spring (avec source/javadoc
 `root#> cp springloaded-1.2.8.RELEASE-javadoc.jar springloaded-1.2.1.RELEASE-javadoc.jar`   
 `root#> cp springloaded-1.2.8.RELEASE-sources.jar springloaded-1.2.1.RELEASE-sources.jar`   
 
+## Projet BeMyHomeSmart
+
+`root#> cd /opt/java`   
+`root#> git clone https://github.com/gelleouet/smarthome-application.git smarthome-application`   
+
+Compilation du projet (jdk 8 + grails 2.4.4) et création de la webapp (war)
+
+`root#> cd /opt/java/smarthome-application`   
+`root#> export JAVA_HOME=/opt/java/jdk1.8.0_201/`   
+`root#> export GRAILS_HOME=/opt/java/grails-2.4.4/`   
+`root#> export PATH=$PATH:$GRAILS_HOME/bin`   
+`root#> grails war`   
+
+# Serveur Web
+
+Apache HTTP Server
+
+`root#> apt-get install apache2`   
+
+Actions des modules
+
+`root#> a2enmod proxy_wstunnel`   
+`root#> a2enmod ssl`   
+`root#> a2enmod proxy_balancer`   
+`root#> a2enmod proxy_http`   
+`root#> a2enmod proxy_ajp`   
