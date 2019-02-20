@@ -141,6 +141,7 @@ Actions des modules
 `root#> a2enmod proxy_balancer`   
 `root#> a2enmod proxy_http`   
 `root#> a2enmod proxy_ajp`   
+`root#> a2enmod lbmethod_byrequests`   
 
 Création du virtual host pour l'application BMHS
 
@@ -150,9 +151,9 @@ Création du virtual host pour l'application BMHS
     ProxyRequests off    
         
     <VirtualHost *:80>  
-        ServerName www.srv3.consometers.org  
-        ServerAlias srv3.consometers.org  
-        Redirect permanent / https://www.srv3.consometers.org/  
+        ServerName www.domain.ext  
+        ServerAlias domain.ext  
+        Redirect permanent /smarthome https://www.domain.ext/smarthome     
     </VirtualHost>  
     
     <VirtualHost *:443>  
@@ -160,9 +161,9 @@ Création du virtual host pour l'application BMHS
         ServerAlias srv3.consometers.org  
       
         SSLEngine On  
-        SSLCertificateFile /opt/scripts/conf/apache2/certificats/jdevops.com/jdevops.com.crt  
-        SSLCertificateKeyFile /opt/scripts/conf/apache2/certificats/jdevops.com/jdevops.com.key  
-        SSLCertificateChainFile /opt/scripts/conf/apache2/certificats/jdevops.com/jdevops.com.pem  
+        SSLCertificateFile domain.ext.crt  
+        SSLCertificateKeyFile domain.ext.key  
+        SSLCertificateChainFile domain.ext.pem  
         SSLCipherSuite HIGH:MEDIUM:!ADH:!DSS:!SSLv2:@STRENGTH:+3DES  
         SSLProtocol all -SSLv2 -SSLv3  
       
@@ -177,6 +178,13 @@ Création du virtual host pour l'application BMHS
   
         ProxyPass /smarthome balancer://smarthome/smarthome  
         ProxyPassReverse /smarthome balancer://smarthome/smarthome  
+
+        <Location /balancer-manager>  
+            SetHandler balancer-manager  
+            Order Deny,Allow  
+            Deny from all  
+            Allow from [yourip]
+        </Location>  
     </VirtualHost>  
     
     <Proxy balancer://smarthome-websocket>  
@@ -192,10 +200,9 @@ Création du virtual host pour l'application BMHS
         AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript  
     </Proxy>  
       
-    <Location /balancer-manager>  
-        SetHandler balancer-manager  
-        Order Deny,Allow  
-        Deny from all  
-        Allow from [yourip]
-    </Location>  
 
+Redémarrage du service apache
+
+`root#> service apache2 restart` 
+
+  
