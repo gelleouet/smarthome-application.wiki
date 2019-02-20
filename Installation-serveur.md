@@ -67,18 +67,7 @@ Version 8
 `root#> mkdir /opt/java`  
 `root#> cd /opt/java`  
 `root#> wget https://download.oracle.com/otn-pub/java/jdk/8u201-b09/42970487e3af4f5aa5bca3f542482c60/jdk-8u201-linux-x64.tar.gz -O jdk-8u201-linux-x64.tar.gz`  
-`root#> tar -xzvf jdk-8u201-linux-x64.tar.gz`   
-
-## Tomcat
-
-Version 9
-
-`root#> wget http://apache.mediamirrors.org/tomcat/tomcat-9/v9.0.14/bin/apache-tomcat-9.0.14.tar.gz -O apache-tomcat-9.0.14.tar.gz`   
-`root#> tar -xzvf apache-tomcat-9.0.14.tar.gz`   
-
-Installation du template Tomcat9-smarthome. Attention ce repo est privé car il contient certains mots de passe
-
-`root#> git clone https://github.com/gelleouet/smarthome-tomcat9.git smarthome-tomcat9`   
+`root#> tar -xzvf jdk-8u201-linux-x64.tar.gz`     
 
 ## Grails
 
@@ -113,6 +102,27 @@ Compilation du projet (jdk 8 + grails 2.4.4) et création de la webapp (war)
 `root#> export GRAILS_HOME=/opt/java/grails-2.4.4/`   
 `root#> export PATH=$PATH:$GRAILS_HOME/bin`   
 `root#> grails war`   
+
+## Tomcat
+
+Version 9
+
+`root#> cd /opt/java`   
+`root#> wget http://apache.mediamirrors.org/tomcat/tomcat-9/v9.0.14/bin/apache-tomcat-9.0.14.tar.gz -O apache-tomcat-9.0.14.tar.gz`   
+`root#> tar -xzvf apache-tomcat-9.0.14.tar.gz`   
+
+Installation du template Tomcat9-smarthome. Attention ce repo est privé car il contient certains mots de passe
+
+`root#> git clone https://github.com/gelleouet/smarthome-tomcat9.git smarthome-tomcat9` 
+
+Création d'une instance tomcat nommée "bmhs" (ex n° 1 .. N). Les ports et la config sont modifiés en fonction du n° :
+
+`root#> mkdir instances`   
+`root#> /opt/java/smarthome-tomcat9/bin/deploy.sh smarthome-application-X.Y.war 1`   
+
+Démarrage de l'instance créée :
+
+`root#> /opt/java/instances/bmhs-1-start.sh` 
 
 # Serveur Web
 
