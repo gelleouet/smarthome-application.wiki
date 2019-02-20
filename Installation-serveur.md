@@ -124,6 +124,13 @@ Création d'une instance tomcat nommée "bmhs" (ex n° 1 .. N). Les ports et la 
 `root#> mkdir instances`   
 `root#> /opt/java/smarthome-tomcat9/bin/deploy.sh smarthome-application-X.Y.war 1`   
 
+Ajout des DNS pour connexion à la base et au serveur RabbitMQ :
+
+`root#> nano /etc/hosts`  
+
+    127.0.0.1       rabbitmq.smarthome postgresql.smarthome    
+  
+
 Démarrage de l'instance créée :
 
 `root#> /opt/java/instances/bmhs-1-start.sh` 
