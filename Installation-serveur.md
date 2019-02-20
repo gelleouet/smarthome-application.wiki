@@ -9,7 +9,12 @@ Mise à jour initiale du système Linux (Debian/Ubuntu):
 Ajout du repository PostgreSQL pour accéder à chaque version :
 
 `root#> nano /etc/apt/sources.list.d/pgdg.list`     
+
+Exemple Ubuntu Bionic :  
 > deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main  
+
+Exemple Dedbian Stretch :  
+> deb http://apt.postgresql.org/pub/repos/apt/ stretch-pgdg main  
 
 `root#> wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -`    
 `root#> apt-get update`  
