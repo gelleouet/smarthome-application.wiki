@@ -11,10 +11,12 @@ Ajout du repository PostgreSQL pour accéder à chaque version :
 `root#> nano /etc/apt/sources.list.d/pgdg.list`     
 
 Exemple Ubuntu Bionic :  
-> deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main  
 
-Exemple Dedbian Stretch :  
-> deb http://apt.postgresql.org/pub/repos/apt/ stretch-pgdg main  
+    deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main  
+
+Exemple Debian Stretch :  
+
+    deb http://apt.postgresql.org/pub/repos/apt/ stretch-pgdg main  
 
 `root#> wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -`    
 `root#> apt-get update`  
@@ -25,18 +27,20 @@ Installation de la dernière 9 (9.6). La version 10 n'est pas encore testée ave
 Configuration PostgreSQL (pour une instance partagée (applicatif + bdd) avec 4Go RAM) :  
 `root#> su - postgres`  
 `postgres#> nano /etc/postgresql/9.6/main/conf.d/postgresql_user.conf`
-> listen_addresses = '*'   
-> autovacuum = on   
->   
-> shared_buffers = 1024MB   
-> work_mem = 512MB   
+
+    listen_addresses = '*'   
+    autovacuum = on   
+        
+    shared_buffers = 1024MB   
+    work_mem = 512MB   
   
 
 Gestion des accès / Sécurité :  
 `postgres#> nano /etc/postgresql/9.6/main/pg_hba.conf` 
-> host    all             postgres       127.0.0.1/32          md5  
-> host    all             postgres       your_ip_public/32     md5  
-> host    smarthome       smarthome      127.0.0.1/32          md5  
+
+    host    all             postgres       127.0.0.1/32          md5  
+    host    all             postgres       your_ip_public/32     md5  
+    host    smarthome       smarthome      127.0.0.1/32          md5  
 
 `postgres#> psql`  
 `postgres#> ALTER USER postgres WITH PASSWORD 'type-password';`  
@@ -137,3 +141,61 @@ Actions des modules
 `root#> a2enmod proxy_balancer`   
 `root#> a2enmod proxy_http`   
 `root#> a2enmod proxy_ajp`   
+
+Création du virtual host pour l'application BMHS
+
+`root#> nano /etc/apache2/sites-enabled/bmhs.conf`  
+
+    ProxyPreserveHost On    
+    ProxyRequests off    
+        
+    <VirtualHost *:80>  
+        ServerName www.srv3.consometers.org  
+        ServerAlias srv3.consometers.org  
+        Redirect permanent / https://www.srv3.consometers.org/  
+    </VirtualHost>  
+    
+    <VirtualHost *:443>  
+        ServerName www.srv3.consometers.org  
+        ServerAlias srv3.consometers.org  
+      
+        SSLEngine On  
+        SSLCertificateFile /opt/scripts/conf/apache2/certificats/jdevops.com/jdevops.com.crt  
+        SSLCertificateKeyFile /opt/scripts/conf/apache2/certificats/jdevops.com/jdevops.com.key  
+        SSLCertificateChainFile /opt/scripts/conf/apache2/certificats/jdevops.com/jdevops.com.pem  
+        SSLCipherSuite HIGH:MEDIUM:!ADH:!DSS:!SSLv2:@STRENGTH:+3DES  
+        SSLProtocol all -SSLv2 -SSLv3  
+      
+        ProxyPass /smarthome/websocket balancer://smarthome-websocket/smarthome/websocket  
+        ProxyPassReverse /smarthome/websocket balancer://smarthome-websocket/smarthome/websocket  
+    
+        ProxyPass /smarthome/shell-endpoint balancer://smarthome-websocket/smarthome/shell-endpoint  
+        ProxyPassReverse /smarthome/shell-endpoint balancer://smarthome-websocket/smarthome/shell-endpoint  
+      
+        ProxyPass /smarthome/teleinfo-endpoint balancer://smarthome-websocket/smarthome/teleinfo-endpoint  
+        ProxyPassReverse /smarthome/teleinfo-endpoint balancer://smarthome-websocket/smarthome/teleinfo-endpoint  
+  
+        ProxyPass /smarthome balancer://smarthome/smarthome  
+        ProxyPassReverse /smarthome balancer://smarthome/smarthome  
+    </VirtualHost>  
+    
+    <Proxy balancer://smarthome-websocket>  
+        BalancerMember wss://localhost:18080  
+        #insert here new smarthome-websocket#  
+        Allow from all  
+    </Proxy>  
+     
+    <Proxy balancer://smarthome>  
+        BalancerMember ajp://localhost:18009  
+        #insert here new smarthome#  
+        Allow from all  
+        AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript  
+    </Proxy>  
+      
+    <Location /balancer-manager>  
+        SetHandler balancer-manager  
+        Order Deny,Allow  
+        Deny from all  
+        Allow from [yourip]
+    </Location>  
+
