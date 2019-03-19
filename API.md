@@ -10,20 +10,18 @@ Insérer dans le body le message au format JSON :
 
     {   
       from: "", 
-      name: "",
-      label: "",    
+      name: "",   
       unite: "", 
       metaname: "", 
-      metavalue: "", 
       datas : [   
         {value: "", timestamp: ""}  
       }  
     } 
 
-* from: nom/identifiant de l'application/agent source 
-* name: identifiant unique de l'agent (Ex : Raspberry) ou application à l'origin du message
-* agentModel : nom/modèle de l'agent (Ex : Raspberry 3B+)
-* data.header : "deviceValue" constante pour l'envoi de données pour un objet
-* data.implClass : l'implémentation de l'objet. Voir les impls depuis le code source : https://github.com/gelleouet/smarthome-application/tree/master/src/groovy/smarthome/automation/deviceType (Ex : smarthome.automation.deviceType.Compteur)
-* data.mac : l'identifiant unique de l'objet
-* data.value : la valeur de l'objet à passer
+* from [required]: nom/identifiant de l'application/agent source. Cela peut être le mac d'un agent (ex : Raspberry) ou le nom d'une application tierce
+* name [required]: l'identifiant unique de l'objet, ie le champ mac de la fiche objet
+* unite [optional] : l'unité de mesure des valeurs de cet objet
+* metaname [optional] : si objet multi-value, précise le name/identifiant de la metadatas associée à la valeur envoyée
+* datas : liste de valeurs datées  
+  * value : valeur typée (string, numeric, integer)  
+  * timestamp : date au format ISO (ex : YYYY-MM-DD HH:mm:ss)  
