@@ -19,10 +19,10 @@ Insérer dans le body le message au format JSON :
       }  
     } 
 
-* from [required]: nom/identifiant de l'application/agent source. Cela peut être le mac d'un agent (ex : Raspberry) ou le nom d'une application tierce
-* name [required]: l'identifiant unique de l'objet, ie le champ mac de la fiche objet
-* unite [optional] : l'unité de mesure des valeurs de cet objet
-* metaname [optional] : si objet multi-value, précise le name/identifiant de la metadatas associée à la valeur envoyée
+* from [required:string]: nom/identifiant de l'application/agent source. Cela peut être le mac d'un agent (ex : Raspberry) ou le nom d'une application tierce
+* name [required:string]: l'identifiant unique de l'objet, ie le champ mac de la fiche objet
+* unite [optional:string] : l'unité de mesure des valeurs de cet objet
+* metaname [optional:string] : si objet multi-value, précise le name/identifiant de la metadatas associée à la valeur envoyée
 * datas : liste de valeurs datées  
-  * value : valeur typée (string, numeric, integer)  
-  * timestamp : date au format ISO (ex : YYYY-MM-DD HH:mm:ss)  
+  * value [required:string|numeric|integer] : valeur typée
+  * timestamp [required:long] : millisecondes depuis le 01/01/1970
