@@ -14,7 +14,7 @@ Insérer dans le body le message au format JSON :
       "unite": "", 
       "metaname": "", 
       "datas" : [   
-        {"value": "", "timestamp": ""},
+        {"value": ..., "timestamp": 15646464645},
         ...  
       ]  
     } 
