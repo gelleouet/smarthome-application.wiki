@@ -9,14 +9,14 @@ Insérer dans le header :
 Insérer dans le body le message au format JSON :
 
     {   
-      from: "", 
-      name: "",   
-      unite: "", 
-      metaname: "", 
-      datas : [   
-        {value: "", timestamp: ""},
+      "from": "", 
+      "name": "",   
+      "unite": "", 
+      "metaname": "", 
+      "datas" : [   
+        {"value": "", "timestamp": ""},
         ...  
-      }  
+      ]  
     } 
 
 * from [required:string]: nom/identifiant de l'application/agent source. Cela peut être le mac d'un agent (ex : Raspberry) ou le nom d'une application tierce
