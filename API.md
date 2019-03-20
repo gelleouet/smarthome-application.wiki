@@ -4,7 +4,7 @@ Content-type : application/json
 POST /api/device/push
 
 Insérer dans le header : 
-* Authorization : le token application affiché sur le profil de l'utilisateur
+* Authorization : le token application (voir la liste des applications autorisées depuis les paramètres du compte > menu Applications)
 
 Insérer dans le body le message au format JSON :
 
