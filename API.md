@@ -9,7 +9,7 @@ Insérer dans le header :
 Insérer dans le body le message au format JSON :
 
     {   
-      "from": "", 
+      "application": "", 
       "name": "",   
       "unite": "", 
       "metaname": "", 
@@ -19,7 +19,7 @@ Insérer dans le body le message au format JSON :
       ]  
     } 
 
-* from [required:string]: nom/identifiant de l'application tierce. Elle doit correspondre au nom d'une application dans les applications authentifiées du compte BMHS
+* application [required:string]: nom/identifiant de l'application tierce. Elle doit correspondre au nom d'une application dans les applications authentifiées du compte BMHS
 * name [required:string]: l'identifiant unique de l'objet, ie le champ mac de la fiche objet
 * unite [optional:string] : l'unité de mesure des valeurs de cet objet
 * metaname [optional:string] : si objet multi-value, précise le name/identifiant de la metadatas associée à la valeur envoyée
