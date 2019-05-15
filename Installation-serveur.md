@@ -196,7 +196,7 @@ Création du virtual host pour l'application BMHS
     </VirtualHost>  
     
     <Proxy balancer://smarthome-websocket>  
-        BalancerMember wss://localhost:18080  
+        BalancerMember ws://localhost:18080  
         #insert here new smarthome-websocket#  
         Allow from all  
     </Proxy>  
@@ -205,7 +205,7 @@ Création du virtual host pour l'application BMHS
         BalancerMember ajp://localhost:18009  
         #insert here new smarthome#  
         Allow from all  
-        AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript  
+        AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json  
     </Proxy>  
       
 
