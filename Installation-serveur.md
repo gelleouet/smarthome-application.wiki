@@ -167,7 +167,8 @@ Création du virtual host pour l'application BMHS
         ServerName www.srv3.consometers.org  
         ServerAlias srv3.consometers.org  
       
-        SSLEngine On  
+        SSLEngine On
+        SSLProxyEngine on
         SSLCertificateFile domain.ext.crt  
         SSLCertificateKeyFile domain.ext.key  
         SSLCertificateChainFile domain.ext.pem  
