@@ -52,7 +52,7 @@ Redémarrage complet service pour tenir compte des modifs (en root !) :
 
 # Message Queue : RabbitMQ
 
-`root#> apt-key adv --keyserver "hkps.pool.sks-keyservers.net" --recv-keys "0x6B73A36E6026DFCA"`   
+`root#> apt-key adv --keyserver "hkps://keys.openpgp.org" --recv-keys "0x0A9AF2115F4687BD29803A206B73A36E6026DFCA"`   
 `root#> sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list <<EOF     
 deb https://dl.bintray.com/rabbitmq-erlang/debian bionic erlang      
 deb https://dl.bintray.com/rabbitmq/debian bionic main      
